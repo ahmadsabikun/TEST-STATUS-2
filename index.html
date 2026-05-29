@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BASE STATUS ANALYZER</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>BASE STATUS</h2>
+
+        <!-- ✅ Trigger input file via tombol -->
+        <button id="uploadBtn" onclick="document.getElementById('excelFile').click()">
+            Upload Excel
+        </button>
+
+        <button id="processBtn">
+            Process Data
+        </button>
+
+        <button id="downloadBtn">
+            Download Hasil
+        </button>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+        <div class="card">
+            <h1>Base Status Analyzer</h1>
+            <p>Upload file MASTER+KOMDIS (.xlsx)</p>
+
+            <!-- ✅ Input disembunyikan, dipicu dari tombol sidebar -->
+            <input type="file" id="excelFile" accept=".xlsx" style="display:none">
+
+            <!-- ✅ Nama file yang dipilih -->
+            <div id="fileName">Belum ada file dipilih</div>
+
+            <!-- ✅ Status proses -->
+            <div id="status"></div>
+        </div>
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
